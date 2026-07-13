@@ -1,0 +1,6 @@
+django>=4.2,<5.0
+django-filter
+psycopg2-binary>=2.9
+django-environ
+pillow
+django-storages

@@ -1,0 +1,13 @@
+# Docker i baze podataka
+.docker/
+mysql_data/
+postgres_data/
+.env
+
+# Razvojni i privremeni fajlovi
+node_modules/
+__pycache__/
+*.log
+.DS_Store
+.idea/
+.vscode/
