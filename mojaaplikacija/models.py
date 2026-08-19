@@ -38,7 +38,7 @@ class Appointment(models.Model):
     mechanic = models.ForeignKey(Mechanic, null=True, on_delete=models.SET_NULL)
 
     #Podaci o vozilu
-    car_brend = models.CharField(max_length=100, null=True, verbose_name="Marka automobila")
+    car_brand = models.CharField(max_length=100, null=True, verbose_name="Marka automobila")
     car_model = models.CharField(max_length=100, null=True, verbose_name="Model automobila")
 
     # Datum i vreme zakazivanja

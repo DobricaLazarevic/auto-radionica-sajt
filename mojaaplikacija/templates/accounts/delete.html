@@ -1,0 +1,17 @@
+{% extends 'accounts/main.html' %}
+{% block content %}
+
+<br>
+<div class="row">
+	<div class="col-md-6 offset-md-3">
+		<div class="card card-body">
+			<p>Da li ste sigurni da želite da obrišete termin za <strong>"{{ item }}"</strong>?</p>
+			<form action="" method="POST">
+				{% csrf_token %}
+				<a class="btn btn-warning" href="{% url 'home' %}">Otkaži</a>
+				<input class="btn btn-danger" type="submit" name="Confirm" value="Potvrdi brisanje">
+			</form>
+		</div>
+	</div>
+</div>
+{% endblock %}

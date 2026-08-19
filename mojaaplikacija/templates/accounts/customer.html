@@ -1,0 +1,63 @@
+{% extends 'accounts/main.html' %}
+{% block content %}
+
+<br>
+<div class="row">
+	<div class="col-md">
+		<div class="card card-body">
+			<h5>Klijent: {{ customer.name }}</h5>
+			<hr>
+			<a class="btn btn-outline-info btn-sm btn-block" href="{% url 'create_appointment' customer.id %}">Zakaži termin za ovog klijenta</a>
+		</div>
+	</div>
+
+	<div class="col-md">
+		<div class="card card-body">
+			<h5>Kontakt podaci</h5>
+			<hr>
+			<p>Email: {{ customer.email }}</p>
+			<p>Telefon: {{ customer.phone }}</p>
+		</div>
+	</div>
+
+	<div class="col-md">
+		<div class="card card-body">
+			<h5>Ukupno termina</h5>
+			<hr>
+			<h1 style="text-align: center; padding: 10px;">{{ appointment_count }}</h1>
+		</div>
+	</div>
+</div>
+
+<br>
+<div class="row">
+	<div class="col-md">
+		<div class="card card-body">
+			<table class="table table-sm">
+				<tr>
+					<th>Automobil</th>
+					<th>Majstor</th>
+					<th>Datum i vreme</th>
+					<th>Status</th>
+					<th>Izmeni</th>
+					<th>Obriši</th>
+				</tr>
+				{% for appointment in appointments %}
+				<tr>
+					<td>{{ appointment.car_brand }} {{ appointment.car_model }}</td>
+					<td>{{ appointment.mechanic.name }}</td>
+					<td>{{ appointment.date }} u {{ appointment.time_slot }}</td>
+					<td>{{ appointment.status }}</td>
+					<td><a class="btn btn-sm btn-info" href="{% url 'update_appointment' appointment.id %}">Izmeni</a></td>
+					<td><a class="btn btn-sm btn-danger" href="{% url 'delete_appointment' appointment.id %}">Obriši</a></td>
+				</tr>
+				{% empty %}
+				<tr>
+					<td colspan="6" class="text-center text-muted">Ovaj klijent još uvek nema zakazanih servisa.</td>
+				</tr>
+				{% endfor %}
+			</table>
+		</div>
+	</div>
+</div>
+{% endblock %}

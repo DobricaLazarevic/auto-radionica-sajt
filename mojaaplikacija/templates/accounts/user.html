@@ -1,0 +1,48 @@
+{% extends 'accounts/main.html' %}
+{% block content %}
+
+<br>
+<div class="row">
+	<div class="col-md-4">
+		<div class="card card-body">
+			<h5>Podaci o klijentu:</h5>
+			<hr>
+			<p><strong>Ime:</strong> {{ customer.name }}</p>
+			<p><strong>Email:</strong> {{ customer.email }}</p>
+			<p><strong>Telefon:</strong> {{ customer.phone }}</p>
+			<a class="btn btn-primary btn-block" href="{% url 'create_appointment' customer.id %}">Zakaži novi termin</a>
+		</div>
+	</div>
+
+	<div class="col-md-8">
+		<div class="card card-body">
+			<h5>Moji zakazani servisi</h5>
+			<hr>
+			<table class="table table-sm">
+				<tr>
+					<th>Vozilo</th>
+					<th>Majstor</th>
+					<th>Datum</th>
+					<th>Vreme</th>
+					<th>Status</th>
+					<th>Opis</th>
+				</tr>
+				{% for appointment in appointments %}
+				<tr>
+					<td>{{ appointment.car_brand }} {{ appointment.car_model }}</td>
+					<td>{{ appointment.mechanic.name }}</td>
+					<td>{{ appointment.date }}</td>
+					<td>{{ appointment.time_slot }}</td>
+					<td>{{ appointment.status }}</td>
+					<td>{{ appointment.description }}</td>
+				</tr>
+				{% empty %}
+				<tr>
+					<td colspan="6" class="text-center text-muted">Nemate zakazanih servisa.</td>
+				</tr>
+				{% endfor %}
+			</table>
+		</div>
+	</div>
+</div>
+{% endblock %}
