@@ -6,8 +6,13 @@ while ! nc -z db 5432; do
 done
 echo "PostgreSQL baza je dostupna!"
 
-# Automatska primena migracija
+# Automatske migracije
 python manage.py migrate
 
-# Pokretanje aplikacije
+# Automatsko ubacivanje početnih podataka ako postoji fajl
+if [ -f "/app/initial_data.json" ]; then
+    echo "Učitavam početne podatke..."
+    python manage.py loaddata initial_data.json
+fi
+
 exec "$@"
