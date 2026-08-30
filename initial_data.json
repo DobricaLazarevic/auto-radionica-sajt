@@ -1,0 +1,82 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$eVc4o4dqmqLzoQ3r5bEhbB$/UnxLIrRcTkNdruiEcKmw8Dq3JV27JPmJP1pZ2R+7Ig=",
+    "last_login": "2026-08-30T13:41:29Z",
+    "is_superuser": true,
+    "username": "dobrica",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-08-30T13:40:03Z",
+    "groups": [
+      2
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$XN1PV0rEoPwtoPAHvi2IPU$5901+8OrnPREDTY04cL7eEq3qfSU1ltcNubgT/H5gm8=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "milka",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-30T14:12:18.104Z",
+    "groups": [
+      1
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.group",
+  "pk": 1,
+  "fields": {
+    "name": "customer",
+    "permissions": []
+  }
+},
+{
+  "model": "auth.group",
+  "pk": 2,
+  "fields": {
+    "name": "admin",
+    "permissions": []
+  }
+},
+{
+  "model": "mojaaplikacija.customer",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "name": "dobrica",
+    "phone": null,
+    "email": "",
+    "profile_pic": "itachi-uchiha.jpg",
+    "date_created": "2026-08-30T13:40:04.308Z"
+  }
+},
+{
+  "model": "mojaaplikacija.customer",
+  "pk": 2,
+  "fields": {
+    "user": 2,
+    "name": "milka",
+    "phone": null,
+    "email": "",
+    "profile_pic": "itachi-uchiha.jpg",
+    "date_created": "2026-08-30T14:12:18.775Z"
+  }
+}
+]
