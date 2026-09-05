@@ -1,34 +1,58 @@
 {% extends "accounts/main.html" %}
-{% load static %}
-{% block content %}
 
+{% block content %}
 <br>
 <div class="row">
-    <div class="col-md-6 offset-md-3">
-        <div class="card card-body">
-            <h3>Zakazivanje termina za popravku</h3>
+    <!-- Leva strana: Forma za dodavanje novog majstora -->
+    <div class="col-md-5">
+        <div class="card card-body shadow-sm">
+            <h5 class="card-title text-primary">Dodaj novog majstora</h5>
             <hr>
             <form action="" method="POST">
                 {% csrf_token %}
-                {% if form.errors %}
-                    <div class="alert alert-danger">
-                        {{ form.non_field_errors }}
-                    </div>
-                {% endif %}
-
-                {% for field in form %}
-                    <div class="form-group">
-                        <label><strong>{{ field.label }}</strong></label>
-                        {{ field }}
-                        {% if field.errors %}
-                            <small class="text-danger">{{ field.errors|striptags }}</small>
-                        {% endif %}
-                    </div>
-                {% endfor %}
-                <input class="btn btn-success btn-block" type="submit" value="Potvrdi termin">
+                {{ form.as_p }}
+                <input class="btn btn-success btn-block mt-3" type="submit" value="Sačuvaj majstora">
             </form>
         </div>
     </div>
-</div>            
 
+    <!-- Desna strana: Tabela postojećih majstora -->
+    <div class="col-md-7">
+        <div class="card card-body shadow-sm">
+            <h5 class="card-title">Spisak svih majstora</h5>
+            <hr>
+            <table class="table table-hover table-sm">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Ime i prezime</th>
+                        <th>Specijalnost</th>
+                        <th>Telefon</th>
+                        <th class="text-center">Akcija</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mechanic in mechanics %}
+                    <tr>
+                        <td><strong>{{ mechanic.name }}</strong></td>
+                        <td>{{ mechanic.speciality }}</td>
+                        <td>{{ mechanic.phone }}</td>
+                        <td class="text-center">
+                            <a class="btn btn-sm btn-outline-info" href="{% url 'update_mechanic' mechanic.id %}">
+                                Uredi
+                            </a>
+                            <a class="btn btn-sm btn-outline-danger" href="{% url 'delete_mechanic' mechanic.id %}">
+                                Obrisi
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">Trenutno nema unetih majstora.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 {% endblock %}

@@ -1,47 +1,66 @@
 [
 {
-  "model": "auth.user",
+  "model": "mojaaplikacija.mechanic",
   "pk": 1,
   "fields": {
-    "password": "pbkdf2_sha256$1200000$eVc4o4dqmqLzoQ3r5bEhbB$/UnxLIrRcTkNdruiEcKmw8Dq3JV27JPmJP1pZ2R+7Ig=",
-    "last_login": "2026-09-01T06:42:58.545Z",
-    "is_superuser": true,
-    "username": "dobrica",
-    "first_name": "",
-    "last_name": "",
-    "email": "",
-    "is_staff": true,
-    "is_active": true,
-    "date_joined": "2026-08-30T13:40:03Z",
-    "groups": [
-      2
-    ],
-    "user_permissions": []
+    "name": "Marko Marković",
+    "speciality": "Limarija i Farbanje",
+    "phone": null
   }
 },
 {
-  "model": "auth.user",
+  "model": "mojaaplikacija.mechanic",
   "pk": 2,
   "fields": {
-    "password": "pbkdf2_sha256$1200000$XN1PV0rEoPwtoPAHvi2IPU$5901+8OrnPREDTY04cL7eEq3qfSU1ltcNubgT/H5gm8=",
-    "last_login": "2026-09-05T14:42:55.714Z",
-    "is_superuser": false,
-    "username": "milka",
-    "first_name": "",
-    "last_name": "",
-    "email": "",
-    "is_staff": false,
-    "is_active": true,
-    "date_joined": "2026-08-30T14:12:18.104Z",
-    "groups": [
-      1
-    ],
-    "user_permissions": []
+    "name": "Jovan Jovanović",
+    "speciality": "Automehanika i Dijagnostika",
+    "phone": null
+  }
+},
+{
+  "model": "mojaaplikacija.mechanic",
+  "pk": 3,
+  "fields": {
+    "name": "Petar Petrović",
+    "speciality": "Mehanika - Mali/Veliki servis",
+    "phone": null
+  }
+},
+{
+  "model": "mojaaplikacija.mechanic",
+  "pk": 4,
+  "fields": {
+    "name": "Vasilije Stojanovic",
+    "speciality": "Sve vrste popravki",
+    "phone": null
+  }
+},
+{
+  "model": "mojaaplikacija.mechanic",
+  "pk": 5,
+  "fields": {
+    "name": "Ostoja Ostojic",
+    "speciality": "Sve vrste popravki",
+    "phone": null
+  }
+},
+{
+  "model": "mojaaplikacija.appointment",
+  "pk": 2,
+  "fields": {
+    "customer": 2,
+    "mechanic": 4,
+    "car_brand": "fiat",
+    "car_model": "punto evo",
+    "date": "2026-09-16",
+    "time_slot": "16:00:00",
+    "description": "",
+    "status": "Završeno",
+    "date_created": "2026-09-05T16:22:24.104Z"
   }
 },
 {
   "model": "auth.group",
-  "pk": 1,
   "fields": {
     "name": "customer",
     "permissions": []
@@ -49,17 +68,60 @@
 },
 {
   "model": "auth.group",
-  "pk": 2,
   "fields": {
     "name": "admin",
     "permissions": []
   }
 },
 {
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$XfekJxGxpBQR0q8oVPGD9b$qA+cDiSfAEVO+UjgI1l3Hyae3ozed68TN9PWP7ci30s=",
+    "last_login": "2026-09-05T18:52:30.749Z",
+    "is_superuser": true,
+    "username": "dobrica",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-08-30T13:40:04.308Z",
+    "groups": [
+      [
+        "admin"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$3szOEUld5cbdBS74o0kBz4$6CWKwE/KwIpR1MgYNtFUdw8aYgOwSyb0oF11HgVMgBk=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "milka",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-08-30T14:12:18.775Z",
+    "groups": [
+      [
+        "customer"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
   "model": "mojaaplikacija.customer",
   "pk": 1,
   "fields": {
-    "user": 1,
+    "user": [
+      "dobrica"
+    ],
     "name": "dobrica",
     "phone": null,
     "email": "",
@@ -71,44 +133,14 @@
   "model": "mojaaplikacija.customer",
   "pk": 2,
   "fields": {
-    "user": 2,
+    "user": [
+      "milka"
+    ],
     "name": "milka",
     "phone": null,
     "email": "",
     "profile_pic": "avatar.png",
     "date_created": "2026-08-30T14:12:18.775Z"
-  }
-},
-{
-  "model": "mojaaplikacija.mechanic",
-  "pk": 1,
-  "fields": {
-    "name": "Marko Marković",
-    "speciality": "Limarija i Farbanje"
-  }
-},
-{
-  "model": "mojaaplikacija.mechanic",
-  "pk": 2,
-  "fields": {
-    "name": "Jovan Jovanović",
-    "speciality": "Automehanika i Dijagnostika"
-  }
-},
-{
-  "model": "mojaaplikacija.mechanic",
-  "pk": 3,
-  "fields": {
-    "name": "Petar Petrović",
-    "speciality": "Mehanika - Mali/Veliki servis"
-  }
-},
-{
-  "model": "mojaaplikacija.mechanic",
-  "pk": 4,
-  "fields": {
-    "name": "Vasilije Stojanovic",
-    "speciality": "Sve vrste popravki"
   }
 }
 ]
