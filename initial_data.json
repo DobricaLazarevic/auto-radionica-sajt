@@ -4,7 +4,7 @@
   "pk": 1,
   "fields": {
     "password": "pbkdf2_sha256$1200000$eVc4o4dqmqLzoQ3r5bEhbB$/UnxLIrRcTkNdruiEcKmw8Dq3JV27JPmJP1pZ2R+7Ig=",
-    "last_login": "2026-08-30T13:41:29Z",
+    "last_login": "2026-09-01T06:42:58.545Z",
     "is_superuser": true,
     "username": "dobrica",
     "first_name": "",
@@ -24,7 +24,7 @@
   "pk": 2,
   "fields": {
     "password": "pbkdf2_sha256$1200000$XN1PV0rEoPwtoPAHvi2IPU$5901+8OrnPREDTY04cL7eEq3qfSU1ltcNubgT/H5gm8=",
-    "last_login": null,
+    "last_login": "2026-09-05T14:42:55.714Z",
     "is_superuser": false,
     "username": "milka",
     "first_name": "",
@@ -63,7 +63,7 @@
     "name": "dobrica",
     "phone": null,
     "email": "",
-    "profile_pic": "itachi-uchiha.jpg",
+    "profile_pic": "avatar.png",
     "date_created": "2026-08-30T13:40:04.308Z"
   }
 },
@@ -75,8 +75,40 @@
     "name": "milka",
     "phone": null,
     "email": "",
-    "profile_pic": "itachi-uchiha.jpg",
+    "profile_pic": "avatar.png",
     "date_created": "2026-08-30T14:12:18.775Z"
+  }
+},
+{
+  "model": "mojaaplikacija.mechanic",
+  "pk": 1,
+  "fields": {
+    "name": "Marko Marković",
+    "speciality": "Limarija i Farbanje"
+  }
+},
+{
+  "model": "mojaaplikacija.mechanic",
+  "pk": 2,
+  "fields": {
+    "name": "Jovan Jovanović",
+    "speciality": "Automehanika i Dijagnostika"
+  }
+},
+{
+  "model": "mojaaplikacija.mechanic",
+  "pk": 3,
+  "fields": {
+    "name": "Petar Petrović",
+    "speciality": "Mehanika - Mali/Veliki servis"
+  }
+},
+{
+  "model": "mojaaplikacija.mechanic",
+  "pk": 4,
+  "fields": {
+    "name": "Vasilije Stojanovic",
+    "speciality": "Sve vrste popravki"
   }
 }
 ]
